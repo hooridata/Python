@@ -10,10 +10,19 @@ def fetch_web_content(url):
         print(f"Error fetching {url}: {e}")
         return None
 print("Fetching web content...")
-web_content = fetch_web_content(url)
-if web_content:
-    soup = BeautifulSoup(web_content, 'html.parser')
-    print("Web content fetched successfully.")
-    # You can now use soup to parse the HTML content
-#print content of the page
-    print(soup.prettify())
+
+url='https://www.scrapethissite.com/pages/forms/'
+content = fetch_web_content(url)
+if content:
+    print(content[:])  # Print the first 1000 characters of the response  
+
+soup = BeautifulSoup(content, 'html.parser')
+# Find table rows, extract team names, wins, losses, etc.
+
+####""""rows = soup.find_all('tr')
+#for row in rows:
+ #   columns = row.find_all('td')
+  #  if columns:
+   ##    wins = columns[1].text.strip()
+     #   losses = columns[2].text.strip()
+      #  print(f"Team: {team_name}, Wins: {wins}, Losses: {losses}")"""####
